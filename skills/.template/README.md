@@ -42,6 +42,21 @@ Use each directory guide to decide what belongs in the skill.
 - [scripts](topology/scripts/README.md) implement executable operations.
 - [tests](topology/tests/README.md) check behaviour and outcomes.
 
+### Add supporting files
+
+Copy the [reference starter](topology/references/_reference.md) for each
+subject and the [procedure starter](topology/procedures/_procedure.md) for
+each operation. For example, from the catalog root after creating the copy:
+
+```sh
+cp -n "skills/$skill_name/references/_reference.md" "skills/$skill_name/references/business-days.md"
+cp -n "skills/$skill_name/procedures/_procedure.md" "skills/$skill_name/procedures/check-deadline.md"
+```
+
+Choose names for the actual task. Follow the [supporting artifact conventions](../../SPECIFICATION.md#supporting-artifacts).
+Replace prompts, remove unused headings and delete both underscore-prefixed
+starters from the finished skill. Keep the originals in `.template/`.
+
 Remove unused directories. In retained directories, remove the author guide
 or replace it with documentation specific to this skill. Link to the actual
 files from `SKILL.md` and state when each is needed.

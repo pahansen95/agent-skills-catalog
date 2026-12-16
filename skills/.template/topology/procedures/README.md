@@ -1,5 +1,7 @@
 # Procedures
 
+Copy the [procedure starter](_procedure.md) once per artifact. Name the copy for its action, such as `evaluate-communication.md`. Give each step a verb and a checkable outcome.
+
 Use a separate file for an operation that can be applied independently or
 reused in several workflows. Leave short, unconditional steps in `SKILL.md`.
 

@@ -1,5 +1,7 @@
 # References
 
+Copy the [reference starter](_reference.md) once per artifact. Name the copy for its subject, such as `business-days.md`. Use the decision table for choices and topic headings for lookups.
+
 Keep definitions, background, source mappings and worked examples here.
 Keep rules needed for every task in `SKILL.md`. Put repeatable actions in
 `procedures/`.

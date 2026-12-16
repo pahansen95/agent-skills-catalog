@@ -110,6 +110,27 @@ This catalog additionally requires a quoted `metadata.version` string.
 - Preserve applicable rights notices. When distributing a skill separately,
   include its source and applicable notice in a skill-local `LICENSE`.
 
+## Supporting artifacts
+
+Open with a descriptive title and **Use when** statement. Make the trigger
+and the decision or outcome visible before the details. Use Markdown
+headings that readers can locate independently. Keep linked headings stable
+or update their callers. Frontmatter is unnecessary for supporting files.
+
+| Artifact | Name it for | Reader should be able to |
+|---|---|---|
+| [Reference](skills/.template/topology/references/_reference.md) | A subject | Find the applicable distinction, its limits and the source of the guidance. |
+| [Procedure](skills/.template/topology/procedures/_procedure.md) | An action | Establish the starting conditions, follow the steps, handle exceptions and verify the result. |
+
+For a reference, prefer a situation/action/check table when decisions repeat.
+Use topic headings for an inventory or glossary. For a procedure, state the
+result up front, number dependent steps, and identify what permits progress
+after an interruption. Link to the relevant reference at the decision point.
+
+Adapt or omit sections that serve no purpose. Keep examples only when they
+resolve ambiguity. Check that a reader can find a specific answer or resume
+at a named step without reading unrelated sections.
+
 ## Author review
 
 1. Start with the description. Pick an applicable task and a similar task
