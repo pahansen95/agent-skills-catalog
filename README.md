@@ -26,8 +26,8 @@ skills/
 | Skill | Purpose |
 |---|---|
 | [`coro-develop`](skills/coro-develop/SKILL.md) | Orchestrate a stateful, resumable worker session. |
-| [`epistemic`](skills/epistemic/SKILL.md) | Make factual claims traceable to their support. |
-| [`iterative-docs`](skills/iterative-docs/SKILL.md) | Write long documents incrementally with a structure-first approach. |
+| [`epistemic`](skills/epistemic/SKILL.md) | Trace factual claims to examined sources or identify unsupported assertions and evidence gaps. |
+| [`iterative-docs`](skills/iterative-docs/SKILL.md) | Draft and review one unit at a time, then check the assembled document for consistency. |
 | [`plain-language`](skills/plain-language/SKILL.md) | Write, revise and evaluate communication using open plain-language guidance and reader tasks. |
 | [`playwright-service`](skills/playwright-service/SKILL.md) | Use the shared Playwright browser automation service. |
 | [`rca-conduct`](skills/rca-conduct/SKILL.md) | Conduct a cited, control-validated root-cause analysis. |
