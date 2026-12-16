@@ -16,7 +16,7 @@ describe("listTextFiles", () => {
   });
 
   test("skips entries that cannot be inspected and reports each skip", () => {
-    const root = mkdtempSync(join(tmpdir(), "iso-24495-4-walk-"));
+    const root = mkdtempSync(join(tmpdir(), "plain-language-walk-"));
     try {
       writeFileSync(join(root, "good.md"), "A short sentence.\n");
       const target = join(root, "target-dir");
@@ -32,13 +32,13 @@ describe("listTextFiles", () => {
   });
 
   test("throws on a missing or unreadable root instead of reporting an empty corpus", () => {
-    expect(() => listTextFiles(join(tmpdir(), "iso-24495-4-no-such-root"))).toThrow();
+    expect(() => listTextFiles(join(tmpdir(), "plain-language-no-such-root"))).toThrow();
   });
 });
 
 describe("auditCorpus skip reporting", () => {
   test("forwards walk skips to the caller so partial audits are visible", () => {
-    const root = mkdtempSync(join(tmpdir(), "iso-24495-4-audit-skip-"));
+    const root = mkdtempSync(join(tmpdir(), "plain-language-audit-skip-"));
     try {
       writeFileSync(join(root, "good.md"), "A short sentence.\n");
       const target = join(root, "target-dir");

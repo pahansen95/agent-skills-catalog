@@ -2,7 +2,7 @@
 
 Use this reference only when the task is to establish, assess, or improve an organisation's content-development practice: leadership, strategy, implementation planning, resources, culture, assessment, or improvement. It applies to new and established organisations, with or without AI. Ordinary writing, rewriting, and review of one document use the foundation and any applicable legal, science, or design reference instead.
 
-ISO 24495-4 is currently a Draft International Standard. The guidance and optional audit tooling in this skill are local methods informed by public scope and preview; they are not ISO requirements, a conformance assessment, or certification.
+The assessment uses a local maturity model. It does not measure compliance with a published standard.
 
 ## Optional local audit extension
 
@@ -11,7 +11,7 @@ Use the extension only when the user asks for an organisational assessment. Reus
 Set `skill_root` to this installed skill directory, then run the commands from the project being assessed. Outputs and state stay in that project; never write them into the installed skill.
 
 ```sh
-skill_root=/absolute/path/to/installed/iso-24495
+skill_root=/absolute/path/to/installed/plain-language
 cd /path/to/project-being-assessed
 ```
 
@@ -59,7 +59,7 @@ Record a criterion as demonstrated only with a specific artefact, date, named pe
 
 ## Local maturity criteria
 
-Each dimension progresses only when the criteria below it are demonstrated. These are local assessment criteria, maintained in `scripts/lib/types.ts`, not ISO clauses. Level 0 means no foundation criterion has been demonstrated; Levels 1–4 correspond to the successive columns.
+Each dimension progresses only when the criteria below it are demonstrated. These are local assessment criteria, maintained in `scripts/lib/types.ts`. Level 0 means no foundation criterion has been demonstrated; Levels 1–4 correspond to the successive columns.
 
 | Dimension | Level 1: foundation | Level 2: active use | Level 3: systematic practice | Level 4: sustained improvement |
 |---|---|---|---|---|

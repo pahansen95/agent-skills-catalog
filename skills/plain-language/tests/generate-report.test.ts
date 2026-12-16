@@ -20,10 +20,10 @@ describe("generateReport", () => {
     }
   });
 
-  test("the report declares its provisional basis", () => {
+  test("the report distinguishes local review flags from reader evidence", () => {
     const { report } = generateReport({ findings, evidence, maturity, state: null, now: NOW });
-    expect(report).toContain("ISO/DIS 24495-4");
-    expect(report.toLowerCase()).toContain("provisional");
+    expect(report).toContain("local criteria");
+    expect(report).toContain("cannot establish reader comprehension");
     expect(report.toLowerCase()).not.toContain("certified");
   });
 

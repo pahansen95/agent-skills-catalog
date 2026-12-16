@@ -17,7 +17,7 @@ skills/
 ├── coro-develop/
 ├── epistemic/
 ├── iterative-docs/
-├── iso-24495/
+├── plain-language/
 ├── playwright-service/
 ├── rca-conduct/
 └── salience/
@@ -28,7 +28,7 @@ skills/
 | [`coro-develop`](skills/coro-develop/SKILL.md) | Orchestrate a stateful, resumable worker session. |
 | [`epistemic`](skills/epistemic/SKILL.md) | Make factual claims traceable to their support. |
 | [`iterative-docs`](skills/iterative-docs/SKILL.md) | Write long documents incrementally with a structure-first approach. |
-| [`iso-24495`](skills/iso-24495/SKILL.md) | Write reader-centred plain-language communication, with routed guidance for legal, science, document-design, and organisational-practice work. |
+| [`plain-language`](skills/plain-language/SKILL.md) | Write, revise and evaluate communication using open plain-language guidance and reader tasks. |
 | [`playwright-service`](skills/playwright-service/SKILL.md) | Use the shared Playwright browser automation service. |
 | [`rca-conduct`](skills/rca-conduct/SKILL.md) | Conduct a cited, control-validated root-cause analysis. |
 | [`salience`](skills/salience/SKILL.md) | Shape natural-language communication to the reader's capacity. |
@@ -46,7 +46,7 @@ to be available in the same session. Coroutine phase briefs specify any required
 
 A skill packages knowledge an agent can apply to a task. It can constrain a
 decision, supply a procedure, coordinate a workflow, or combine these roles.
-For example, `iso-24495` constrains the prose that `iterative-docs` produces.
+For example, `plain-language` constrains the prose that `iterative-docs` produces.
 
 Read the [authoring specification](SPECIFICATION.md). Copy the
 [template](_Template/SKILL.md) into a new directory under `skills/`.

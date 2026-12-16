@@ -30,7 +30,7 @@ export function generateReport(input: ReportInput): { report: string; state: Aud
   lines.push("# Plain Language Gap Analysis");
   lines.push("");
   lines.push(
-    `> Provisional: this analysis uses original local criteria informed by the public scope and preview of ISO/DIS 24495-4. It is not a compliance statement and confers no certification. Audit date: ${now}.`,
+    `> This assessment uses local criteria and provides no certification. Audit date: ${now}.`,
   );
   lines.push("");
   lines.push("## Maturity");
@@ -84,8 +84,8 @@ export function generateReport(input: ReportInput): { report: string; state: Aud
   lines.push("");
   lines.push("## Limitations");
   lines.push("");
-  lines.push("- ISO 24495-4 remains a Draft International Standard; its final content may change.");
-  lines.push("- The corpus flags are local, English-centric heuristics, not ISO requirements.");
+  lines.push("- Review flags identify passages to inspect. They cannot establish reader comprehension.");
+  lines.push("- The corpus flags are local, English-centric heuristics.");
   lines.push("- Scores are evidence-supported lower bounds: missing, unknown, or false answers mean not demonstrated in this audit, not that a practice is absent.");
   lines.push("- A human reviewer must validate this report before the organisation acts on it.");
   lines.push("");

@@ -1,6 +1,6 @@
 # Plain Language Gap Analysis — {{organisation}}
 
-> Provisional: this analysis uses original local criteria informed by the public scope and preview of ISO/DIS 24495-4. It is not a compliance statement and confers no certification. Audit date: {{date}}.
+> This assessment uses local criteria and provides no certification. Audit date: {{date}}.
 
 ## Summary
 
@@ -28,7 +28,7 @@
 
 ## Limitations
 
-- ISO 24495-4 remains a Draft International Standard; its final content may change.
-- Corpus flags are local, English-centric heuristics, not ISO requirements.
+- Review flags identify passages to inspect. They cannot establish reader comprehension.
+- Corpus flags are local, English-centric heuristics.
 - Maturity scores are evidence-supported lower bounds; missing evidence does not prove a practice is absent.
 - A human reviewer must validate this report before the organisation acts on it.

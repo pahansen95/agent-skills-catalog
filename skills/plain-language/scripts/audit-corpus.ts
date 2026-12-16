@@ -1,5 +1,5 @@
 // Deterministic corpus audit: local, English-centric review flags. It emits
-// counts and locations only; neither the flags nor the output establish ISO
+// counts and locations only; neither the flags nor the output establish standards
 // conformance or a reader's actual understanding.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
