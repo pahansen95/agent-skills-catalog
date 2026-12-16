@@ -1,5 +1,20 @@
 # Historical example: QEMU+HVF multi-vCPU kexec
 
+**Use when** a worked example would help explain how an investigation changes
+direction. The historical account below retains its original terminology.
+
+## Reading guide
+
+| Question | Historical section | Interpretation under the current method |
+|---|---|---|
+| What did the investigator observe? | [Question and observations](#question-and-observations) | Keep the workaround separate from the entering hypothesis. |
+| What actually ran? | [Substrate and sources](#substrate-and-sources) | TF-A supplied comparison evidence. A branch name alone cannot pin a build. |
+| What counts as a phase? | [Causal decomposition](#causal-decomposition) | Record historical phase 14 as a comparison outside the runtime chain. |
+| What changed the model? | [Refutations](#refutations) | Preserve retired claims and verify delegated reports directly. |
+| How far does the conclusion reach? | [Recorded validation](#recorded-validation) | Retain the environment limits and distinguish the author’s account from independently verified evidence. |
+
+## Evidence limits
+
 This is a consolidated illustration from the author's prior investigation. The
 full trace lives outside this catalog and was not available for independent
 verification here. Preserve these details as an account of how the workflow was

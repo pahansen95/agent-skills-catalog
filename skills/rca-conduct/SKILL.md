@@ -1,128 +1,112 @@
 ---
 name: rca-conduct
-description: >
-  Conduct a source-level root-cause analysis of a reproducible software defect
-  whose mechanism is unknown. Uses pre-reading predictions, cited primary-source
-  findings, preserved refutations, and controlled validation. Invoke explicitly
-  as `$rca-conduct`, or with `/rca on` where that host alias exists. Requires
-  `iterative-docs` and `coro-develop`.
-compatibility: >
-  Hard-requires `iterative-docs` and `coro-develop` to be available in the same
-  session. Fails loudly at activation if either is missing.
+description: >-
+  Investigate a specific reproducible software defect whose causal mechanism
+  is unknown. Start only on an explicit request for root-cause analysis.
+  Record predictions before inspection, verify causal links and test them
+  against controls. Report a supported mechanism or the limits of the evidence.
+license: LICENSE
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
-# Conduct Root-Cause Analysis
+# Conduct root-cause analysis
 
-Explain a specific observed software defect from symptom to mechanism. The
-deliverable is an auditable causal chain, not a production fix.
+Explain how a specific symptom arose and what evidence could disprove the
+explanation. Keep a reviewable investigation trace and return a bounded report.
 
-## Activation and dependencies
+## Scope and activation
 
-- `$rca-conduct` activates this workflow in Codex. In a host that exposes the
-  command alias, `/rca on` activates it and `/rca off` deactivates it; a bare
-  `/rca` is invalid.
-- Never self-activate. If an unknown defect would benefit from this workflow,
-  offer `$rca-conduct`, or `/rca on` where supported, and wait for the user to
-  invoke it.
-- On activation, confirm that `iterative-docs` and `coro-develop` are both
-  available in the session. If either is missing, name the missing dependency,
-  halt activation, and ask the user to make it available. Do not approximate,
-  substitute, or claim that the catalog installs or discovers it.
-- The dependencies remain required even when a phase is small enough to read
-  locally. Use `iterative-docs` to maintain the trace. Use `coro-develop` when
-  bounded phase reading merits a coroutine worker; local reading does not
-  require agent fanout.
+Start only on an explicit request. A user describing a defect may be offered
+an investigation. Wait for direction before starting one. When the mechanism
+is known, route to engineering or implementation as appropriate.
 
-Classify the defect before starting. A known mechanism with a known fix needs
-implementation, and a known mechanism without a fix needs engineering; neither
-needs RCA. Continue only when the mechanism is unknown and the symptom is
-specific enough to investigate. Record the user's question, stated hypothesis,
-decision to investigate, and scope. Ask for scope only when the user has not
-already supplied or authorized it.
+Keep to the authorised question, materials and environment. Do not change
+production, implement fixes, deploy, publish or archive as part of RCA.
+An existing intervention may be evaluated only in an authorised test setting.
 
-## Invariants
+## Requirements
 
-These rules define a valid RCA:
+Identify the question, reproducible symptom, investigator, permitted scope
+and trace location. Establish source access and a valid comparison before
+relying on them. Record missing prerequisites at the step they affect.
 
-- Write each phase's falsifiable prediction in the trace before opening new
-  sources for that phase. Never rewrite it after reading. Ground it in
-  observations, prior findings, already-known participant behavior, and
-  arbitrators; label unsupported expectations as uncertain or innate.
-- Cite every non-trivial finding to a primary source. Verify every load-bearing
-  citation directly before using the claim downstream. This verification stays
-  with the orchestrator.
-- Preserve each refuted hypothesis, its evidence, the revised model, and its
-  propagation through later reasoning.
-- Stop before the next phase when evidence changes the investigation's
-  direction. Present the evidence and revised options to the user, then follow
-  their existing or newly stated scope decision.
-- Validate the surviving mechanism against observation with a predesigned
-  falsification that includes at least one unchanged control. A source-only
-  explanation is incomplete.
-- Stop when the user's question is answered and the completion criteria below
-  hold. Leave unrelated open questions recorded rather than pursuing them.
+The investigator owns scope and acceptance. The lead owns predictions,
+direct verification, synthesis and validation. Read the
+[investigative framework](references/investigative-framework.md) when
+responsibilities overlap. A single lead can perform all reading.
+
+## Governing rules
+
+| Rule | Obligation | Evidence |
+|---|---|---|
+| R1 Independence | Separate observations, entering hypotheses and proposed fixes. | Original question and contrasting cases |
+| R2 Falsifiability | State what result could challenge each candidate. | Prospective prediction and counterexample |
+| R3 Temporal integrity | Record each prediction before new phase material. Append corrections. | Ordered, preserved phase records |
+| R4 Provenance | Cite primary sources for every non-trivial finding. Directly check every load-bearing citation. | Lead’s review and locators |
+| R5 Causal continuity | Connect each handoff from trigger to symptom. Label missing links. | Phase index and verified transitions |
+| R6 Refutation retention | Preserve rejected claims and revisit dependent conclusions. | Refutation register and scope decisions |
+| R7 Controlled validation | Predesign a discriminating test with an unchanged control. | Plan, raw results and comparison |
+| R8 Bounded conclusions | State supported scope, alternatives and untested conditions. | Report and investigator response |
 
 ## Workflow
 
-The workflow has eight stages; phase work is sequential because later
-predictions depend on earlier findings. Read only the relevant section of
-[`references/workflow.md`](references/workflow.md) before performing that
-stage:
+Read each procedure when its trigger holds. Maintain one active phase.
+The investigation may revisit a step whenever evidence changes.
 
-1. [Activate and frame](references/workflow.md#1-activate-and-frame): separate
-   observations from the entering hypothesis and establish scope.
-2. [Articulate observations](references/workflow.md#2-articulate-observations):
-   capture exact symptoms, manifestation and non-manifestation conditions, and
-   known unknowns.
-3. [Build substrate](references/workflow.md#3-build-substrate-when-needed): add
-   only the architectural model needed to interpret the failure.
-4. [Assemble sources](references/workflow.md#4-assemble-sources): distinguish
-   executing participant code from normative arbitrators and pin both.
-5. [Decompose](references/workflow.md#5-decompose-the-causal-chain): split the
-   runtime causal chain at natural handoffs and identify the prime suspect.
-6. [Investigate each phase](references/workflow.md#6-investigate-each-phase):
-   predict, read, check the report, verify citations, update the model, and
-   carry questions forward.
-7. [Handle refutations](references/workflow.md#7-handle-refutations): preserve
-   contradictions and obtain direction at material changes.
-8. [Validate](references/workflow.md#8-validate-with-a-control): design and run
-   an authorized controlled experiment, compare predicted and observed results,
-   and state the supported scope.
+| Stage | Procedure | Advance when |
+|---|---|---|
+| Frame | [Qualify the investigation](procedures/qualify-investigation.md) | The mechanism is unknown and the question is in scope. |
+| Observe | [Establish observations](procedures/establish-observations.md) | The failure and comparison conditions are distinguished. |
+| Orient if needed | [Establish the system model](procedures/establish-system-model.md) | The next handoff is intelligible. |
+| Prepare | [Assemble sources](procedures/assemble-sources.md) | Relevant versions and gaps are identified. |
+| Map | [Decompose the causal chain](procedures/decompose-causal-chain.md) | Each phase has an entry, exit and dependencies. |
+| Investigate | [Investigate a phase](procedures/investigate-phase.md) | Its findings are reviewed. Repeat for the next dependent phase. |
+| Reassess at any stage | [Handle a refutation](procedures/handle-refutation.md) | Dependent claims are revisited and the next direction is authorised. |
+| Test | [Validate the mechanism](procedures/validate-mechanism.md) | The candidate has a scoped verdict or a recorded blocker. |
+| Report | [Conclude the investigation](procedures/conclude-investigation.md) | The investigator accepts the answer or acknowledges the evidentiary limit. |
 
-When delegating a phase read, copy and fill
-[`assets/phase-read-prompt.md`](assets/phase-read-prompt.md), then follow
-`coro-develop` for worker lifecycle. The prediction and verification decisions
-remain with the orchestrator. Read
-[`references/qemu-hvf-kexec-example.md`](references/qemu-hvf-kexec-example.md)
-only when a concrete end-to-end illustration would help; it is a historical
-account, not evidence for another RCA.
+Before a material change in direction, finish reviewing the current evidence
+and stop. Honour any existing decision covering the change. Otherwise present
+the alternatives and wait. For interruption, resumption or closure, follow
+[investigation states](references/investigation-states.md).
 
-## Trace and completion
+## Select supporting material
 
-Store the trace at an existing user-specified or project-standard location. If
-none exists, ask where it belongs before creating it. Do not alter project
-policy or contributor documentation merely to record that convention.
+| Question | Reference or asset |
+|---|---|
+| How should the record start? | [Investigation trace](assets/investigation-trace.md) |
+| What does this link establish? | [Causal model](references/causal-model.md) |
+| What can this evidence support? | [Evidence and provenance](references/evidence-and-provenance.md) |
+| What must be recorded per phase? | [Phase record](assets/phase-record.md) |
+| What may another reader inspect? | [Phase brief](assets/phase-brief.md) |
+| Can this comparison discriminate the cause? | [Experimental design](references/experimental-design.md) and [validation plan](assets/validation-plan.md) |
+| What should the investigator receive? | [Investigation report](assets/investigation-report.md) |
+| How did a prior investigation evolve? | [Historical example](references/qemu-hvf-kexec-example.md), for illustration only |
 
-The trace contains:
+Use the assets as sections in one trace or separate linked records. A
+project format may replace them if it preserves the same evidence and order.
 
-- scope, exact observations, substrate if needed, and source indices;
-- a phase index and, for each phase, immutable prediction, cited findings,
-  orchestrator review, and open questions;
-- an open-questions register and preserved refutation log;
-- the control design, raw observations, predicted-versus-observed comparison,
-  and conclusions.
+## Composition
 
-The RCA completes only when the controlled falsification matches its written
-predictions, every non-trivial evidentiary claim has provenance, every
-load-bearing citation was directly verified, the open questions are current,
-and the user ratifies that the original question is answered. Report the
-surviving causal chain once in plain language, any proposed fix and location,
-the tested environment and versions, and remaining uncertainty.
+No other skill is required. Compatible implementations may supply these
+behaviours within the following limits.
 
-Do not apply a production fix, deploy, file externally, archive, or generalize
-beyond the validated scope as part of this workflow. Stage 8 may use an
-existing or user-provided intervention in an authorized, controlled test
-environment; that permission does not authorize arbitrary source edits or a
-production change.
+| Capability | Example | Limit |
+|---|---|---|
+| Evidence assessment | `epistemic` | Unsupported assertions and gaps cannot support a causal link. |
+| Incremental documentation | `iterative-docs` | Preserve predictions, observations and refutations across revisions. |
+| Editorial review | `plain-language` | Keep raw evidence exact and uncertainty visible. |
+| Bounded reading | `coro-develop` | Delegate only with explicit permission. The lead retains all verdicts and verifies citations directly. |
+
+## Conformance
+
+A supported answer requires reviewed evidence for each consequential link,
+a valid unchanged control and a discriminating match to recorded predictions.
+Withhold the mechanism if any requirement fails. Report unresolved uncertainty
+instead. Distinguish a failed test, an inconclusive comparison and a test that
+never ran. Keep unanswered questions visible.
+
+Acceptance is a separate decision. Record the investigator’s response and
+stop when the original question or a bounded inconclusive outcome is accepted.
+Silence cannot close the investigation.

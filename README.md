@@ -30,7 +30,7 @@ skills/
 | [`iterative-docs`](skills/iterative-docs/SKILL.md) | Draft and review one unit at a time, then check the assembled document for consistency. |
 | [`plain-language`](skills/plain-language/SKILL.md) | Write, revise and evaluate communication using open plain-language guidance and reader tasks. |
 | [`playwright-service`](skills/playwright-service/SKILL.md) | Use the shared Playwright browser automation service. |
-| [`rca-conduct`](skills/rca-conduct/SKILL.md) | Conduct a cited, control-validated root-cause analysis. |
+| [`rca-conduct`](skills/rca-conduct/SKILL.md) | Investigate a reproducible defect on request, verify causal links and report the limits of controlled validation. |
 | [`salience`](skills/salience/SKILL.md) | Shape natural-language communication to the reader's capacity. |
 
 This repository is a registry, not an installer. Make a skill directory
@@ -39,8 +39,11 @@ discovery of `.agent/skill` directories is provided here.
 
 `coro-develop` requires Deno 2.9.6 or newer and the `claude` CLI at runtime;
 its launcher uses the skill-local Deno configuration and preserves the caller's
-working directory. `rca-conduct` requires `iterative-docs` and `coro-develop`
-to be available in the same session. Coroutine phase briefs specify any required communication or drafting skills.
+working directory.
+
+`rca-conduct` works independently. It can use `epistemic` for source checks,
+`iterative-docs` for the trace and `plain-language` for reporting. An explicitly
+authorised reader may use `coro-develop` for a bounded phase.
 
 ## Author a skill
 
