@@ -42,26 +42,24 @@ its launcher uses the skill-local Deno configuration and preserves the caller's
 working directory. `rca-conduct` requires `iterative-docs` and `coro-develop`
 to be available in the same session. Coroutine phase briefs specify any required communication or drafting skills.
 
-## What a skill is and how to draft one
+## Author a skill
 
-A skill is a workflow: it takes inputs, produces an output, and may fail
-instead. It works against some state, and owns a small, named set of
-responsibilities — everything outside that set is explicitly not its concern.
+A skill packages knowledge an agent can apply to a task. It can constrain a
+decision, supply a procedure, coordinate a workflow, or combine these roles.
+For example, `iso-24495` constrains the prose that `iterative-docs` produces.
 
-Skills compose through behaviors: replaceable parts defined by a contract. A
-skill can delegate a behavior without prescribing which available skill or
-host mechanism supplies it. Settings are plain values that tune a run.
-`rca-conduct` is explicit about its two required skills because its operational
-contract uses their behaviors; those dependencies are listed above.
+Read the [authoring specification](SPECIFICATION.md). Copy the
+[template](_Template/SKILL.md) into a new directory under `skills/`.
+Use the same name for the directory and the frontmatter.
 
-To draft one:
+```sh
+mkdir skills/example-skill && cp _Template/SKILL.md skills/example-skill/
+```
 
-- Name the responsibilities it owns, and — just as explicitly — its non-goals.
-- Define its contract: the inputs, the output, how it fails, and the state it works against.
-- Separate delegated behaviors from settings, and ship a default for each behavior so the skill stands alone.
-- State the invariants it holds throughout.
-- Put its complete entry point at `skills/<name>/SKILL.md`; keep supporting files in that directory.
-- Use YAML frontmatter (`name`, `description`, `metadata.version`) and follow the repository's git discipline.
+Replace the prompts, remove unused sections and author comments, and run the
+[author review](SPECIFICATION.md#author-review). The repository's
+[notice](LICENSE) applies to original catalog material. Preserve any separate
+rights notices when importing material.
 
 ## The `vendor/` tree
 
