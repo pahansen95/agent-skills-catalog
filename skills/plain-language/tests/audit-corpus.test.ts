@@ -1,18 +1,21 @@
-import { describe, expect, test } from "bun:test";
+import { fileURLToPath } from "node:url";
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { auditCorpus, listTextFiles } from "../scripts/audit-corpus.ts";
 
-const CORPUS = join(import.meta.dir, "fixtures", "corpus");
+const FIXTURES = fileURLToPath(new URL("./fixtures", import.meta.url));
+const CORPUS = join(FIXTURES, "corpus");
 
 describe("listTextFiles", () => {
   test("returns absolute paths of text files, including nested ones, excluding other types", () => {
-    const root = join(import.meta.dir, "fixtures", "repo-level2");
+    const root = join(FIXTURES, "repo-level2");
     const files = listTextFiles(root);
-    expect(files).toHaveLength(4);
-    expect(files).toContain(join(root, "docs", "plain-language-policy.md"));
-    expect(files.some((f) => f.endsWith(".yml"))).toBe(false);
+    assert.equal(files.length, 4);
+    assert.ok(files.includes(join(root, "docs", "plain-language-policy.md")));
+    assert.equal(files.some((f) => f.endsWith(".yml")), false);
   });
 
   test("skips entries that cannot be inspected and reports each skip", () => {
@@ -24,15 +27,15 @@ describe("listTextFiles", () => {
       symlinkSync(target, join(root, "dangling"), "junction");
       rmSync(target, { recursive: true, force: true });
       const skipped: string[] = [];
-      expect(listTextFiles(root, (path) => skipped.push(path))).toEqual([join(root, "good.md")]);
-      expect(skipped).toEqual([join(root, "dangling")]);
+      assert.deepEqual(listTextFiles(root, (path) => skipped.push(path)), [join(root, "good.md")]);
+      assert.deepEqual(skipped, [join(root, "dangling")]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
   });
 
   test("throws on a missing or unreadable root instead of reporting an empty corpus", () => {
-    expect(() => listTextFiles(join(tmpdir(), "plain-language-no-such-root"))).toThrow();
+    assert.throws(() => listTextFiles(join(tmpdir(), "plain-language-no-such-root")));
   });
 });
 
@@ -47,8 +50,8 @@ describe("auditCorpus skip reporting", () => {
       rmSync(target, { recursive: true, force: true });
       const skipped: string[] = [];
       const findings = auditCorpus(root, (path) => skipped.push(path));
-      expect(Object.keys(findings.files)).toEqual(["good.md"]);
-      expect(skipped).toEqual([join(root, "dangling")]);
+      assert.deepEqual(Object.keys(findings.files), ["good.md"]);
+      assert.deepEqual(skipped, [join(root, "dangling")]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -59,39 +62,39 @@ describe("auditCorpus", () => {
   const findings = auditCorpus(CORPUS);
 
   test("pins per-rule totals across the fixture corpus", () => {
-    expect(findings.totals["sentence-length"]).toBe(3);
-    expect(findings.totals["paragraph-length"]).toBe(2);
-    expect(findings.totals["legalese"]).toBe(5);
-    expect(findings.totals["heading-depth"]).toBe(2);
+    assert.equal(findings.totals["sentence-length"], 3);
+    assert.equal(findings.totals["paragraph-length"], 2);
+    assert.equal(findings.totals["legalese"], 5);
+    assert.equal(findings.totals["heading-depth"], 2);
   });
 
   test("a proxy-clean file has zero violations", () => {
-    expect(findings.files["good-policy.md"].violations).toHaveLength(0);
+    assert.equal(findings.files["good-policy.md"].violations.length, 0);
   });
 
   test("long-sentences.md carries exactly the sentence-length violations", () => {
     const v = findings.files["long-sentences.md"].violations;
-    expect(v.filter((x) => x.rule === "sentence-length")).toHaveLength(3);
-    expect(v.filter((x) => x.rule !== "sentence-length")).toHaveLength(0);
+    assert.equal(v.filter((x) => x.rule === "sentence-length").length, 3);
+    assert.equal(v.filter((x) => x.rule !== "sentence-length").length, 0);
   });
 
   test("fenced code is immune to every rule", () => {
-    expect(findings.files["code-fenced.md"].violations).toHaveLength(0);
+    assert.equal(findings.files["code-fenced.md"].violations.length, 0);
   });
 
   test("legalese violations name the matched term", () => {
     const terms = findings.files["legalese-sample.md"].violations
       .filter((x) => x.rule === "legalese")
       .map((x) => x.detail);
-    expect(terms.filter((t) => t.includes("shall"))).toHaveLength(3);
-    expect(terms.filter((t) => t.includes("hereby"))).toHaveLength(1);
-    expect(terms.filter((t) => t.includes("hereinafter"))).toHaveLength(1);
+    assert.equal(terms.filter((t) => t.includes("shall")).length, 3);
+    assert.equal(terms.filter((t) => t.includes("hereby")).length, 1);
+    assert.equal(terms.filter((t) => t.includes("hereinafter")).length, 1);
   });
 
   test("every violation cites a line number", () => {
     for (const file of Object.values(findings.files)) {
       for (const v of file.violations) {
-        expect(v.line).toBeGreaterThan(0);
+        assert.ok(v.line > 0);
       }
     }
   });

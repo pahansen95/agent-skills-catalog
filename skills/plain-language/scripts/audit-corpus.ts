@@ -2,6 +2,8 @@
 // counts and locations only; neither the flags nor the output establish standards
 // conformance or a reader's actual understanding.
 
+import { exit } from "node:process";
+import { args, option, writeJson } from "./lib/cli.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { headings, proseBlocks, splitSentences, wordCount } from "./lib/parse.ts";
@@ -118,20 +120,18 @@ export function auditCorpus(dir: string, onSkip?: (path: string) => void): Findi
 }
 
 if (import.meta.main) {
-  const dir = process.argv[2];
+  const dir = args[0];
   if (!dir) {
-    console.error("Usage: bun audit-corpus.ts <corpus-dir> [--json <out-file>]");
-    process.exit(2);
+    console.error("Usage: <runtime> audit-corpus.ts <corpus-dir> [--json <out-file>]");
+    exit(2);
   }
   const skipped: string[] = [];
   const findings = auditCorpus(dir, (path) => skipped.push(path));
   for (const path of skipped) {
     console.error(`warning: skipped unreadable entry: ${path}`);
   }
-  const jsonFlag = process.argv.indexOf("--json");
-  if (jsonFlag !== -1 && process.argv[jsonFlag + 1]) {
-    await Bun.write(process.argv[jsonFlag + 1], JSON.stringify(findings, null, 2));
-  }
+  const output = option("--json");
+  if (output) writeJson(output, findings);
   console.log("| Check | Review flags |");
   console.log("|-------|--------------|");
   for (const [rule, count] of Object.entries(findings.totals)) {

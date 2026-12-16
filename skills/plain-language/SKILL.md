@@ -4,9 +4,9 @@ description: >-
   Write, revise or evaluate communication so the intended reader can find,
   understand and use it. Apply to answers, instructions, explanations, forms
   and reports. Use the separate organisational assessment only on request.
-compatibility: Only the optional organisational audit scripts require Bun.
+compatibility: Optional audit scripts use TypeScript ES modules and Node-compatible file and process APIs.
 metadata:
-  version: "2.1.1"
+  version: "2.2.0"
 ---
 
 # Plain language

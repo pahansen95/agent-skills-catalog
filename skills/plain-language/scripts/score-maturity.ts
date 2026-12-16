@@ -4,6 +4,8 @@
 // practice. The agent and human gather evidence; this script only applies the
 // local catalogue.
 
+import { exit } from "node:process";
+import { args, option, readJson, writeJson } from "./lib/cli.ts";
 import { MATURITY_MODEL } from "./lib/types.ts";
 import type { Maturity } from "./lib/types.ts";
 
@@ -32,16 +34,14 @@ export function scoreMaturity(answers: Answers): Maturity {
 }
 
 if (import.meta.main) {
-  const path = process.argv[2];
+  const path = args[0];
   if (!path) {
-    console.error("Usage: bun score-maturity.ts <answers.json> [--json <out-file>]");
-    process.exit(2);
+    console.error("Usage: <runtime> score-maturity.ts <answers.json> [--json <out-file>]");
+    exit(2);
   }
-  const maturity = scoreMaturity(await Bun.file(path).json());
-  const jsonFlag = process.argv.indexOf("--json");
-  if (jsonFlag !== -1 && process.argv[jsonFlag + 1]) {
-    await Bun.write(process.argv[jsonFlag + 1], JSON.stringify(maturity, null, 2));
-  }
+  const maturity = scoreMaturity(readJson(path));
+  const output = option("--json");
+  if (output) writeJson(output, maturity);
   console.log("| Dimension | Level | Blocking criteria |");
   console.log("|-----------|-------|-------------------|");
   for (const [dimension, result] of Object.entries(maturity.dimensions)) {

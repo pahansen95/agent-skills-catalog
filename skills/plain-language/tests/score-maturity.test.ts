@@ -1,35 +1,34 @@
-import { describe, expect, test } from "bun:test";
-import { join } from "node:path";
+import { readFileSync } from "node:fs";
+import { describe, test } from "node:test";
+import assert from "node:assert/strict";
 import { scoreMaturity } from "../scripts/score-maturity.ts";
 
-const answers = await Bun.file(
-  join(import.meta.dir, "..", "assets", "answers.sample.json"),
-).json();
+const answers = JSON.parse(readFileSync(new URL("../assets/answers.sample.json", import.meta.url), "utf8"));
 
 describe("scoreMaturity", () => {
   const maturity = scoreMaturity(answers);
 
   test("pins the level of every dimension from the sample answers", () => {
-    expect(maturity.dimensions["governance"].level).toBe(2);
-    expect(maturity.dimensions["capability"].level).toBe(1);
-    expect(maturity.dimensions["process"].level).toBe(2);
-    expect(maturity.dimensions["measurement"].level).toBe(0);
-    expect(maturity.dimensions["culture"].level).toBe(1);
+    assert.equal(maturity.dimensions["governance"].level, 2);
+    assert.equal(maturity.dimensions["capability"].level, 1);
+    assert.equal(maturity.dimensions["process"].level, 2);
+    assert.equal(maturity.dimensions["measurement"].level, 0);
+    assert.equal(maturity.dimensions["culture"].level, 1);
   });
 
   test("overall maturity is the weakest dimension", () => {
-    expect(maturity.overall).toBe(0);
+    assert.equal(maturity.overall, 0);
   });
 
   test("each dimension lists the criteria blocking the next level", () => {
-    expect(maturity.dimensions["governance"].missing).toEqual(["resourced-mandated"]);
-    expect(maturity.dimensions["measurement"].missing).toEqual(["corpus-baseline-taken"]);
+    assert.deepEqual(maturity.dimensions["governance"].missing, ["resourced-mandated"]);
+    assert.deepEqual(maturity.dimensions["measurement"].missing, ["corpus-baseline-taken"]);
   });
 
   test("a level is never awarded past an unmet lower criterion", () => {
     const gapped = structuredClone(answers);
     gapped.dimensions["culture"]["leadership-aware"] = false;
     gapped.dimensions["culture"]["feedback-loops"] = true;
-    expect(scoreMaturity(gapped).dimensions["culture"].level).toBe(0);
+    assert.equal(scoreMaturity(gapped).dimensions["culture"].level, 0);
   });
 });

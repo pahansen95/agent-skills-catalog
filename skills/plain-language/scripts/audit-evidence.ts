@@ -2,6 +2,8 @@
 // of organisational plain language systems. It records presence and paths
 // only — evaluating artefact quality is the agent's job, with the human.
 
+import { exit } from "node:process";
+import { args, option, writeJson } from "./lib/cli.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { Evidence } from "./lib/types.ts";
@@ -61,16 +63,14 @@ export function auditEvidence(dir: string): Evidence {
 }
 
 if (import.meta.main) {
-  const dir = process.argv[2];
+  const dir = args[0];
   if (!dir) {
-    console.error("Usage: bun audit-evidence.ts <workspace-dir> [--json <out-file>]");
-    process.exit(2);
+    console.error("Usage: <runtime> audit-evidence.ts <workspace-dir> [--json <out-file>]");
+    exit(2);
   }
   const evidence = auditEvidence(dir);
-  const jsonFlag = process.argv.indexOf("--json");
-  if (jsonFlag !== -1 && process.argv[jsonFlag + 1]) {
-    await Bun.write(process.argv[jsonFlag + 1], JSON.stringify(evidence, null, 2));
-  }
+  const output = option("--json");
+  if (output) writeJson(output, evidence);
   console.log("| Artefact category | Found | Paths |");
   console.log("|-------------------|-------|-------|");
   for (const category of CATEGORIES) {

@@ -2,6 +2,9 @@
 // append a snapshot to the audit state. State is append-only: history is
 // never rewritten, so successive audits prove (or disprove) progress.
 
+import { writeFileSync } from "node:fs";
+import { exit } from "node:process";
+import { args, option, readJson, writeJson } from "./lib/cli.ts";
 import type { AuditState, Evidence, Findings, Maturity } from "./lib/types.ts";
 
 export interface ReportInput {
@@ -94,35 +97,33 @@ export function generateReport(input: ReportInput): { report: string; state: Aud
 }
 
 if (import.meta.main) {
-  const [findingsPath, evidencePath, maturityPath] = process.argv.slice(2);
+  const [findingsPath, evidencePath, maturityPath] = args;
   if (!findingsPath || !evidencePath || !maturityPath) {
     console.error(
-      "Usage: bun generate-report.ts <findings.json> <evidence.json> <maturity.json> [--state <state.json>] [--out <report.md>] [--corpus-skipped <reason>]",
+      "Usage: <runtime> generate-report.ts <findings.json> <evidence.json> <maturity.json> [--state <state.json>] [--out <report.md>] [--corpus-skipped <reason>]",
     );
-    process.exit(2);
+    exit(2);
   }
-  const stateFlag = process.argv.indexOf("--state");
-  const statePath = stateFlag !== -1 ? process.argv[stateFlag + 1] : null;
-  const priorState =
-    statePath && (await Bun.file(statePath).exists())
-      ? await Bun.file(statePath).json()
-      : null;
+  const statePath = option("--state");
+  let priorState: AuditState | null = null;
+  if (statePath) {
+    try {
+      priorState = readJson(statePath);
+    } catch (error) {
+      // Only an absent file starts a new history.
+      if ((error as { code?: string }).code !== "ENOENT") throw error;
+    }
+  }
   const { report, state } = generateReport({
-    findings: await Bun.file(findingsPath).json(),
-    evidence: await Bun.file(evidencePath).json(),
-    maturity: await Bun.file(maturityPath).json(),
+    findings: readJson(findingsPath),
+    evidence: readJson(evidencePath),
+    maturity: readJson(maturityPath),
     state: priorState,
     now: new Date().toISOString(),
-    corpusSkippedReason: (() => {
-      const index = process.argv.indexOf("--corpus-skipped");
-      return index !== -1 ? process.argv[index + 1] : undefined;
-    })(),
+    corpusSkippedReason: option("--corpus-skipped"),
   });
-  if (statePath) await Bun.write(statePath, JSON.stringify(state, null, 2));
-  const outFlag = process.argv.indexOf("--out");
-  if (outFlag !== -1 && process.argv[outFlag + 1]) {
-    await Bun.write(process.argv[outFlag + 1], report);
-  } else {
-    console.log(report);
-  }
+  if (statePath) writeJson(statePath, state);
+  const output = option("--out");
+  if (output) writeFileSync(output, report);
+  else console.log(report);
 }
