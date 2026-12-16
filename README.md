@@ -42,8 +42,7 @@ its launcher uses the skill-local Deno configuration and preserves the caller's
 working directory.
 
 `rca-conduct` works independently. It can use `epistemic` for source checks,
-`iterative-docs` for the trace and `plain-language` for reporting. An explicitly
-authorised reader may use `coro-develop` for a bounded phase.
+`iterative-docs` for the trace and `plain-language` for reporting.
 
 ## Author a skill
 

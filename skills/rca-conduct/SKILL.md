@@ -7,7 +7,7 @@ description: >-
   against controls. Report a supported mechanism or the limits of the evidence.
 license: LICENSE
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Conduct root-cause analysis
@@ -97,7 +97,6 @@ behaviours within the following limits.
 | Evidence assessment | `epistemic` | Unsupported assertions and gaps cannot support a causal link. |
 | Incremental documentation | `iterative-docs` | Preserve predictions, observations and refutations across revisions. |
 | Editorial review | `plain-language` | Keep raw evidence exact and uncertainty visible. |
-| Bounded reading | `coro-develop` | Delegate only with explicit permission. The lead retains all verdicts and verifies citations directly. |
 
 ## Conformance
 
