@@ -3,12 +3,13 @@
 **Use when** the user requests an organisational audit. Skip for editorial
 work or general advice about establishing a practice.
 
+**Result** — A report of demonstrated practices, gaps and priorities, with a dated snapshot for automated assessments.
+
 ## Inputs and boundaries
 
-Use the agreed scope, evidence sources and output directory. Ask only for
-missing scope or a necessary expansion. Run the optional commands from the
-project being assessed with Bun installed. Keep outputs outside the skill.
-Preserve previous assessments before reusing filenames.
+- **Scope** — identify the agreed evidence sources and exclusions. Resolve missing scope before scanning.
+- **Runtime** — run the optional commands from the assessed project with Bun installed. Without Bun, use the qualitative path below.
+- **Outputs** — use the agreed destination outside the skill. Preserve previous reports before reusing filenames.
 
 ## Steps
 
@@ -60,15 +61,15 @@ bun "$skill_root/scripts/generate-report.ts" findings.json evidence.json maturit
 
 ## Exceptions
 
-If a command fails, stop before consuming its output. Correct the input
-or runtime and resume at the failed step. Check for an existing snapshot
-before retrying report generation. Without Bun, use the [report template](../assets/gap-report-template.md)
-for a qualitative review and disclose which automated checks were skipped.
+| Condition | Response | Resume when |
+|---|---|---|
+| No Bun runtime | Use the [report template](../assets/gap-report-template.md) for a qualitative review. Disclose skipped checks. | Return the qualitative report or start the automated steps when Bun is available. |
+| Unsuitable corpus | Follow the skip branch in step 2. | The empty findings file and reason are ready for the report. |
+| Command fails | Stop before consuming its output. Correct the input or runtime. | Retry the failed step after checking for partial output. |
+| Report interrupted | Check the report and history for an existing snapshot. | Regenerate only if doing so will not duplicate a snapshot. Otherwise recover the report or flag the gap. |
 
 ## Result and verification
 
-Complete the report with scope, evidence citations, quality observations,
-excluded paths and unresolved gaps. Rank recommendations by reader impact
-and effort. Identify owners only when supported. Check each score against
-the [criteria](../references/organizational-implementation.md#local-maturity-criteria).
-Compare trends only across equivalent scopes and methods.
+- **Return** the completed report with scope, evidence citations, quality observations, excluded paths and unresolved gaps. Rank actions by reader impact and effort. Name owners only when supported.
+- **Verify** each score against the [criteria](../references/organizational-implementation.md#local-maturity-criteria). Check that a skipped scan is labelled and that the run produced only one new snapshot.
+- **Compare** trends only across equivalent scopes and methods. Report the reason when comparison is unsupported.

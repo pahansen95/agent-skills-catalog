@@ -3,10 +3,13 @@
 **Use when** an editorial review needs findings or an important reader
 outcome is uncertain. For a routine edit, check the affected rule in place.
 
+**Result** — A finding for each reader obstacle and a verdict limited to the evidence available.
+
 ## Inputs and boundaries
 
-Identify the passage, audience, task, source of truth and permission to
-revise. A review alone leaves the original unchanged.
+- **Reader and task** — identify the audience and what they must understand or do.
+- **Evidence** — locate the passage and the source that establishes the expected answer.
+- **Authority** — confirm whether revision or a reader study is in scope. A review alone leaves the original unchanged.
 
 ## Steps
 
@@ -34,17 +37,19 @@ the affected check. Preserve any unresolved findings.
 
 ## Exceptions
 
-Without participants, label a walkthrough as simulated. Leave actual reader
-performance unverified. If the evidence is inconclusive, identify the missing
-observation. Keep skipped checks separate from failures.
+| Condition | Response | Resume when |
+|---|---|---|
+| Expected answer unknown | Record the missing fact. Limit inspection to known claims. | A reliable source settles the answer. |
+| No participants available | Label a walkthrough as simulated. Leave reader performance unverified. | A reader study is authorised and participants are available. |
+| Ambiguous result | Identify the missing observation. Keep skipped checks separate from failures. | The evidence distinguishes the possible outcomes. |
 
 ## Result and verification
 
-For each finding report the passage, rule, reader, method, expected and
-observed outcomes, consequence and remedy. State whether a correction was
-rechecked. Verify that each conclusion stays within the method’s limits.
+- **Return** each finding with passage, rule, reader, method, expected and observed outcomes, consequence and remedy.
+- **Verify** that each conclusion stays within the method’s limits. Identify which corrections were rechecked.
+- **If incomplete**, report the untested cases and what evidence would resolve them.
 
-## Example
+## Examples
 
 A notice says “Apply by Friday. Contractors must apply by Wednesday.”
 A summary says “Apply by Friday.” In a walkthrough, a contractor applying on

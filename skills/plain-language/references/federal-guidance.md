@@ -2,17 +2,28 @@
 
 **Use when** tracing a rule to a federal topic or deciding whether to adopt a recommendation.
 
-## Scope and limits
+## Scope
 
 This inventory covers the 50 Markdown files under `_pages/guidelines/` at
 [the pinned GSA revision](https://github.com/GSA/plainlanguage.gov/tree/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines).
 Each row records a local decision about the topic. It does not claim adoption
 of every recommendation. Follow the source links for context and examples.
 
+## Concepts
+
 R1–R6 refer to the core rules. Design refers to [document design](document-design.md)
 and Evaluation to [reader evaluation](../procedures/evaluate-communication.md).
 Conditional guidance depends on the situation. Context alone creates no rule.
 See [sources](sources.md) for other authorities and rights notices.
+
+## Decisions
+
+| Situation | Topic | Check |
+|---|---|---|
+| Identify the reader and order of information | [Audience](#audience), [Organisation](#organisation) | Can each audience find its task? |
+| Simplify a sentence | [Concision](#concision), [Voice and tone](#voice-and-tone), [Vocabulary](#vocabulary) | Did meaning and force survive? |
+| Choose a format | [Presentation](#presentation), [Web](#web) | Can the reader locate the next action? |
+| Assess a result | [Evaluation](#evaluation) | Can this method support the claim? |
 
 ## Audience
 

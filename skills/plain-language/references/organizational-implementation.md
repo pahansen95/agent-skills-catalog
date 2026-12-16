@@ -3,16 +3,20 @@
 **Use when** planning or assessing how an organisation produces clear content.
 For a single document, use [reader evaluation](../procedures/evaluate-communication.md).
 
-## Choose a decision
+## Scope
 
-| Question | Look up |
-|---|---|
-| What can a file establish? | [Evidence map](#evidence-map) |
-| What still needs confirmation? | [Evidence questions](#evidence-questions) |
-| Which practices have been demonstrated? | [Local maturity criteria](#local-maturity-criteria) |
-| How do I run the assessment? | [Audit procedure](../procedures/assess-organization.md) |
+Use the local model to distinguish documented practices from demonstrated use. Apply it only to the records and people covered by the assessment.
 
-## Limits
+## Decisions
+
+| Situation | Action | Check |
+|---|---|---|
+| What can a file establish? | [Evidence map](#evidence-map) | Confirm what the record shows in use. |
+| What still needs confirmation? | [Evidence questions](#evidence-questions) | Separate missing evidence from a confirmed gap. |
+| Which practices have been demonstrated? | [Local maturity criteria](#local-maturity-criteria) | Verify all lower levels first. |
+| How do I run the assessment? | [Audit procedure](../procedures/assess-organization.md) | Check scope before running commands. |
+
+## Constraints
 
 This local model covers new and established organisations regardless of
 whether they use AI. It does not establish compliance with any standard.
@@ -24,7 +28,7 @@ The evidence sweep records names and paths only. A result marked not found means
 
 The local maturity model covers governance, capability, process, measurement, and culture. Its score is an evidence-supported lower bound. A `false` or unknown answer means the practice was not demonstrated in this audit, not that it is absent. Keep evidence beside each answer, and describe missing evidence separately from a confirmed gap.
 
-## Evidence map
+### Evidence map
 
 | Category | The sweep can locate | It can support | It cannot prove |
 |---|---|---|---|
@@ -34,7 +38,7 @@ The local maturity model covers governance, capability, process, measurement, an
 | `training` | Files in training or onboarding paths | Training material is available | That training ran or who attended |
 | `glossary` | Glossary and terminology filenames | A consistency resource is available | That terms are applied consistently |
 
-## Evidence questions
+### Evidence questions
 
 After reviewing the sweep, select only the questions that close important evidence gaps. Ask no more than five in one audit.
 
@@ -58,3 +62,15 @@ Each dimension progresses only when the criteria below it are demonstrated. Thes
 | Process | `review-step-exists` — defined review | `checks-in-workflow` — checks run | `signoff-gates` — priority release gate | `all-document-types-covered` — coverage evidence |
 | Measurement | `corpus-baseline-taken` — usable baseline | `regular-sampling` — repeated audits | `user-testing` — reader testing | `metrics-drive-decisions` — evidence changes practice |
 | Culture | `leadership-aware` — leaders know | `leadership-champions` — leaders promote | `feedback-loops` — reader feedback acted on | `improvement-cycles` — learning updates practice |
+
+## Examples
+
+A glossary in a repository supports a finding that a glossary exists.
+Consistent use requires further evidence, such as reviewed documents that
+use its terms. Record the second finding as unverified until examined.
+
+## Sources
+
+The [scoring model](../scripts/lib/types.ts) defines the local criteria.
+Use [the scoring implementation](../scripts/score-maturity.ts) to check
+how the overall level is calculated. See [source limits](sources.md#scope).

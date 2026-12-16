@@ -6,7 +6,7 @@ description: >-
   and reports. Use the separate organisational assessment only on request.
 compatibility: Only the optional organisational audit scripts require Bun.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Plain language

@@ -2,9 +2,19 @@
 
 **Use when** checking the basis or limits of a rule.
 
+## Scope
+
 The rule IDs, choice of checks and examples are local editorial decisions.
 Use the following open sources to evaluate or revise them. The skill works
 offline. Keep the [source notices](../THIRD_PARTY_NOTICES.md) with it.
+
+## Decisions
+
+| Situation | Action | Check |
+|---|---|---|
+| Trace a rule | Start with [open guidance](#open-guidance). | Does the cited topic support this choice? |
+| Adapt a pattern | Consult [supplementary guidance](#supplementary-guidance). | Does it still work in this medium? |
+| Compare standards | Use [restricted publications](#optional-comparison-with-restricted-publications). | Is the comparison clearly separate from the skill’s requirements? |
 
 ## Open guidance
 
@@ -33,6 +43,8 @@ The [W3C cognitive accessibility note](https://www.w3.org/TR/2021/NOTE-coga-usab
 informs R3–R5. See patterns 4.4.1, 4.4.3, 4.4.9 and 4.4.12 on clear words,
 nested clauses, distinct instructions and implied information. These patterns
 originated in web content. The examples here extend them to other media.
+
+## Constraints
 
 The specialist references, organisational scoring model and automated
 thresholds are local guidance. A flag invites inspection. A low count does
