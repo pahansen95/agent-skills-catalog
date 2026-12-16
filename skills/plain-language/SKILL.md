@@ -6,7 +6,7 @@ description: >-
   and reports. Use the separate organisational assessment only on request.
 compatibility: Only the optional organisational audit scripts require Bun.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Plain language
@@ -24,6 +24,21 @@ work. A short answer can satisfy them in a single sentence.
   surrounding task. Flag a missing fact when it prevents a reliable edit.
 - Use the reader's language and conventions. English examples and automated
   thresholds do not establish rules for another language.
+
+## Governing principles
+
+| Principle | Decision to check | Apply |
+|---|---|---|
+| Relevance | Which details change the reader’s decision? | R1 |
+| Findability | Can the reader locate the right path before reading the detail? | R2 |
+| Understandability | Will the reader interpret the words and relationships as intended? | R3, R4, R6 |
+| Usability | Can the reader act or explain the answer with the information given? | R5, evaluation |
+
+Preserve meaning across all four. If shortening a passage hides a condition,
+restore the condition and simplify the surrounding structure instead. Treat
+word counts, heading depth, readability scores and word lists as prompts
+for inspection. Enforce a fixed limit only when the task or medium requires
+it. If the limit prevents an accurate answer, identify the conflict.
 
 ## Reader and purpose
 
@@ -84,6 +99,19 @@ interface. Walk the path with the information provided. Flag a missing step
 or unknown recovery path instead of guessing. Explanations with no requested
 action need no artificial next step.
 
+### R6 — Reduce the effort of reading
+
+When a passage is dense, identify its main point and state it early. Group
+sentences that develop that point. Separate a second topic and show how
+it connects. Replace a chain of nouns with an action when the actor and
+relationship are known. Remove repeated wording only after checking whether
+each term carries a different condition.
+
+When a sentence contains several negatives, try stating who qualifies.
+Compare both versions for a qualifying and a disqualifying case. Retain an
+explicit prohibition when a positive rewrite would obscure it. If a rule is
+still abstract, give a worked example and say where it stops applying.
+
 ## Application and composition
 
 - **Compose.** Apply the relevant rules while drafting. Use the reader's
@@ -120,8 +148,10 @@ Load only what the task calls for. Several references may apply together.
 
 - For rights, duties or legal procedures, use [legal communication](references/legal-communication.md).
 - For scientific explanations and figures, use [science communication](references/science-communication.md).
-- For navigation, forms and layout, use [document design](references/document-design.md).
+- For navigation, web links, forms and layout, use [document design](references/document-design.md).
 - For an explicit request to assess or improve organisational practice, use
-  [organisational implementation](references/organizational-implementation.md).
+  [organisational criteria](references/organizational-implementation.md).
+  For a requested audit, follow [assess an organisation](procedures/assess-organization.md).
 - For rule provenance and optional comparisons, see [sources](references/sources.md).
+  For individual federal recommendations, see the [coverage map](references/federal-guidance.md).
   The rules implement open guidance. They confer no standards certification.

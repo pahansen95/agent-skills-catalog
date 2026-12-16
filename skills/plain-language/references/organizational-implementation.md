@@ -1,32 +1,22 @@
 # Organisational implementation
 
-Use this reference only when the task is to establish, assess, or improve an organisation's content-development practice: leadership, strategy, implementation planning, resources, culture, assessment, or improvement. It applies to new and established organisations, with or without AI. Ordinary writing, rewriting, and review of one document use the foundation and any applicable legal, science, or design reference instead.
+**Use when** planning or assessing how an organisation produces clear content.
+For a single document, use [reader evaluation](../procedures/evaluate-communication.md).
 
-The assessment uses a local maturity model. It does not measure compliance with a published standard.
+## Choose a decision
 
-## Optional local audit extension
+| Question | Look up |
+|---|---|
+| What can a file establish? | [Evidence map](#evidence-map) |
+| What still needs confirmation? | [Evidence questions](#evidence-questions) |
+| Which practices have been demonstrated? | [Local maturity criteria](#local-maturity-criteria) |
+| How do I run the assessment? | [Audit procedure](../procedures/assess-organization.md) |
 
-Use the extension only when the user asks for an organisational assessment. Reuse the directory and read authorization already supplied for that assessment; ask only when the scope is missing or needs to change. One repository is evidence about that repository, not the whole organisation.
+## Limits
 
-Set `skill_root` to this installed skill directory, then run the commands from the project being assessed. Outputs and state stay in that project; never write them into the installed skill.
-
-```sh
-skill_root=/absolute/path/to/installed/plain-language
-cd /path/to/project-being-assessed
-```
-
-1. Run `time bun "$skill_root/scripts/audit-evidence.ts" . --json evidence.json` to locate candidate policy, workflow, check, training, and glossary artefacts. Read the relevant material and use [the evidence map](#evidence-map) before drawing conclusions.
-2. For an English-language corpus, optionally run `time bun "$skill_root/scripts/audit-corpus.ts" docs --json findings.json`. Replace `docs` with the agreed corpus path. Its sentence, paragraph, term, and heading checks are local review flags for the Measurement dimension only. They do not measure clarity, prove compliance, or raise a maturity score by themselves.
-3. Ask only the questions needed to fill important evidence gaps, then copy [`answers.sample.json`](../assets/answers.sample.json) to `answers.json`, record evidence-backed answers, and run `time bun "$skill_root/scripts/score-maturity.ts" answers.json --json maturity.json`.
-4. Run `time bun "$skill_root/scripts/generate-report.ts" findings.json evidence.json maturity.json --state .plain-language-audit-state.json --out gap-report.md`. Keep the append-only state where the organisation can maintain it.
-
-The generated report is a scaffold. Before delivering it, add the assessed scope,
-evidence citations and quality observations, any unreadable or excluded paths,
-and recommended actions tied to demonstrated gaps. Rank actions by reader impact
-and effort, and identify an owner where the evidence supports one. Compare trends
-only when the corpus scope and assessment criteria are comparable.
-
-For a non-English corpus or when corpus review is not useful, create a valid empty `findings.json` with `{"files":{},"totals":{}}`, do not mark a corpus baseline as demonstrated, and add `--corpus-skipped "reason"` to the report command. The report then records that the corpus review was skipped.
+This local model covers new and established organisations regardless of
+whether they use AI. It does not establish compliance with any standard.
+A single repository supports conclusions about the observed scope only.
 
 ## Interpreting evidence
 
@@ -68,5 +58,3 @@ Each dimension progresses only when the criteria below it are demonstrated. Thes
 | Process | `review-step-exists` — defined review | `checks-in-workflow` — checks run | `signoff-gates` — priority release gate | `all-document-types-covered` — coverage evidence |
 | Measurement | `corpus-baseline-taken` — usable baseline | `regular-sampling` — repeated audits | `user-testing` — reader testing | `metrics-drive-decisions` — evidence changes practice |
 | Culture | `leadership-aware` — leaders know | `leadership-champions` — leaders promote | `feedback-loops` — reader feedback acted on | `improvement-cycles` — learning updates practice |
-
-Use the [gap-report template](../assets/gap-report-template.md) when a structured report is useful. The scripts and tests are maintained together; the scripts require Bun.

@@ -1,5 +1,7 @@
 # Rule sources and boundaries
 
+**Use when** checking the basis or limits of a rule.
+
 The rule IDs, choice of checks and examples are local editorial decisions.
 Use the following open sources to evaluate or revise them. The skill works
 offline. Keep the [source notices](../THIRD_PARTY_NOTICES.md) with it.
@@ -8,7 +10,8 @@ offline. Keep the [source notices](../THIRD_PARTY_NOTICES.md) with it.
 
 The primary reference is the US General Services Administration's
 [PlainLanguage.gov guidelines](https://github.com/GSA/plainlanguage.gov/tree/fd7694740f19c0ed20ed71c2dd1dc92699e920fa/_pages/guidelines).
-Paths in the second column are relative to that pinned directory.
+See the [coverage map](federal-guidance.md) for the complete topic inventory.
+The selected examples below use paths relative to that directory.
 
 | Decision | Federal guidance | Local application |
 |---|---|---|
@@ -17,6 +20,9 @@ Paths in the second column are relative to that pinned directory.
 | R3 Terminology | `words/avoid-jargon.md`, `words/use-the-same-terms-consistently.md`, `conversational/use-must-to-indicate-requirements.md` | Check substitutions against edge cases and preserve the original obligation. |
 | R4 Relationships | `conversational/use-active-voice.md`, `concise/keep-the-subject-verb-and-object-close-together.md` | Resolve ambiguous actors and condition boundaries. |
 | R5 Actions and evaluation | `organize/make-it-easy-to-follow.md`, `test/paraphrase-testing.md`, `test/usability-testing.md` | Choose between interpretation and task completion as the outcome to observe. |
+| R6 Reading effort | `concise/use-positive-language.md`, `organize/have-a-topic-sentence.md`, `conversational/use-examples.md` | Test a simpler formulation against the original cases. |
+
+## Supplementary guidance
 
 [GOV.UK’s clear language guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/)
 informs R3 and R4, including the choice of vocabulary for specialist audiences.

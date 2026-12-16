@@ -1,9 +1,21 @@
 # Document design
 
-Use this reference when a document's structure or presentation affects whether readers can find, compare, navigate, or act on complex information. Start from reader tasks and the document's medium: a digital guide, print form, report, contract, and reference manual need different navigation and visual support.
+**Use when** layout, navigation, forms or presentation affect the reader’s task.
 
-Create a visible hierarchy that reflects the information's real relationships. Use labels that help readers predict where an answer will be, group related material, and place prerequisites before dependent instructions. Provide navigation aids when the document's size or use makes them helpful, and keep labels consistent between those aids and the content they lead to.
+## Decisions
 
-Select a presentation that fits the relationship: steps for an ordered procedure, a table for meaningful comparison, a diagram for spatial or process relationships, and prose for nuance that would be lost in a compact format. Use spacing, typography, emphasis, and callouts consistently so readers can recognize their meaning. Do not distort or omit content to make a layout look tidy.
+| Situation | Action | Check |
+|---|---|---|
+| R2 Navigation | Group related items under predictive labels. Match headings to navigation aids. Put exceptions near the rule. | Can a reader choose the right section from its label? |
+| R2 Comparison | Use tables for shared properties, diagrams for relationships and prose for nuance. | Does the layout retain all decisive qualifications? |
+| R2 Web delivery | Organise around tasks. Give links descriptive names. Explain a necessary download and identify the format. | Can readers predict the destination without context? |
+| R5 Forms | Put prerequisites before inputs. Keep instructions near their fields and label independently checked steps. | Can a reader recover from an omitted field? |
+| R6 Emphasis | Use spacing, typography and callouts consistently. Reserve emphasis for meaningful differences. | Does the distinction survive without colour? |
 
-Treat accessibility as a reader need throughout, while using the applicable accessibility requirements and technical guidance for implementation details.
+## Limits
+
+Adapt the layout to the medium. Apply relevant accessibility requirements separately. Retain mandated formats and provide navigation or an accessible alternative when appropriate.
+
+## Verification
+
+Start from the heading, link or form label a reader sees first. Follow the path to an exception and back. Check any repeated information against the original.

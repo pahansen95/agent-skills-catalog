@@ -1,9 +1,20 @@
 # Science communication
 
-Use this reference for scientific topics presented to readers with varied education, background, or decision-making responsibility. It is especially useful for explanations that bridge specialists and students, public readers, or policy and organisational decision-makers. It covers text and images; it does not set a general standard for software or technical documentation.
+**Use when** readers with different backgrounds need to interpret scientific evidence or a figure.
 
-Establish what the reader needs to know or decide before choosing the depth. Explain essential concepts, units, and methods in the order the reader needs them. Retain uncertainty, limitations, assumptions, evidence strength, and distinctions that affect interpretation. Prefer a familiar explanation when it remains accurate; add the technical term when readers need it to connect with the science.
+## Decisions
 
-Use a figure, diagram, table, or worked example when it makes a relationship, scale, comparison, or process easier to understand. Give every visual a clear purpose, label it precisely, and explain its relevance in the surrounding text. Check that the text and visual say the same thing and that neither suggests certainty beyond the evidence.
+| Situation | Action | Check |
+|---|---|---|
+| R1 Depth | Identify the decision and explain the concepts, units and methods needed to make it. | Can the reader tell what was measured? |
+| R3 Uncertainty | Keep assumptions, uncertainty, limitations and strength of evidence beside the result. | Would the reader draw a stronger conclusion after the edit? |
+| R3 Terminology | Introduce a familiar explanation and retain the scientific term needed to follow the evidence. | Does the explanation preserve the distinction? |
+| R2 Visuals | Use a figure for a relationship, a table for comparable values or an example for scale. Explain the takeaway in text. | Do labels, units and ranges agree with the prose? |
 
-For specialist peer communication, follow the conventions, methods reporting, and review expectations of the relevant scientific field as well as these reader-centred principles.
+## Limits
+
+Specialist peer communication also requires the field’s reporting and review conventions. General software documentation uses the core rules.
+
+## Verification
+
+Compare the caption, visual and prose against the same observation. If a plot shows an association, flag any unsupported claim that one variable caused the other.

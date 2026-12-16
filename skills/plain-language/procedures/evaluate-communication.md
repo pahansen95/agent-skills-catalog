@@ -1,29 +1,48 @@
 # Evaluate a communication
 
-Choose a check that can answer the question. Use inspection for a wording
-issue, a walkthrough for a path through the document, and representative
-readers for evidence of actual comprehension or task success.
+**Use when** an editorial review needs findings or an important reader
+outcome is uncertain. For a routine edit, check the affected rule in place.
 
-1. Name the audience and give them a realistic question. Write the expected
-   answer or observable success condition from the brief or authoritative
-   source before testing. If the source cannot settle it, record the gap.
-2. Choose a method.
-   - **Inspection.** Compare the passage with its source. Check actors, scope,
-     quantities, exceptions and the force of each instruction.
-   - **Walkthrough.** Start where the reader would enter. Follow only the
-     labels, links and instructions available to them. Try an ordinary case
-     and a case where a condition changes the result. Record the first point
-     where the answer becomes ambiguous or impossible to find.
-   - **Reader observation.** When a reader study is in scope, ask a
-     representative reader to explain a passage in their own words or to
-     complete a task. Avoid giving away the expected answer. Record where
-     they looked and what they understood or did before offering help.
-3. Compare the outcome with the expected result. Distinguish an observed
-   failure from an unperformed check. If readers were unavailable, identify
-   the walkthrough as a simulation and leave actual comprehension unverified.
-4. For a finding, record the passage, affected rule, method, expected and
-   observed result, and proposed remedy. If revision is in scope, change
-   the passage and repeat the affected check. Preserve unresolved findings.
+## Inputs and boundaries
+
+Identify the passage, audience, task, source of truth and permission to
+revise. A review alone leaves the original unchanged.
+
+## Steps
+
+### 1. Define success
+
+Write a realistic reader question and the expected answer or observable
+outcome before checking the draft. If the source cannot settle the answer,
+record the gap and limit the check to what is known.
+
+### 2. Select a method
+
+| Question | Method | What to do |
+|---|---|---|
+| Has meaning changed? | Inspection | Compare actors, conditions, quantities, exceptions and obligations against the source. |
+| Where might someone lose the thread? | Walkthrough | Enter at the reader’s starting point. Follow only the visible instructions for an ordinary case and an exception. Record the first ambiguity. |
+| How do readers interpret a passage? | Paraphrase | In an authorised study, ask a representative reader to explain it in their own words. Use open questions without revealing the answer. |
+| Can readers complete a task? | Observation | Give the task without hints. Record where readers looked and what happened before help. |
+| Which version works better? | Comparison | In a planned study, define a common outcome and comparable groups first. Compare task results and report limits on interpretation. |
+
+### 3. Compare and correct
+
+Compare observations with the expected result. Identify the passage and
+affected rule. When editing is authorised, repair the obstacle and repeat
+the affected check. Preserve any unresolved findings.
+
+## Exceptions
+
+Without participants, label a walkthrough as simulated. Leave actual reader
+performance unverified. If the evidence is inconclusive, identify the missing
+observation. Keep skipped checks separate from failures.
+
+## Result and verification
+
+For each finding report the passage, rule, reader, method, expected and
+observed outcomes, consequence and remedy. State whether a correction was
+rechecked. Verify that each conclusion stays within the method’s limits.
 
 ## Example
 

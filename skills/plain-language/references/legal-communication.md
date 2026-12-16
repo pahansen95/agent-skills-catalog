@@ -1,9 +1,20 @@
 # Legal communication
 
-Use this reference when a reader needs to understand rights, obligations, a legal process, or the practical effect of legal text. Identify each audience and their purpose; a public explanation, contract party, adviser, and decision-maker can need different views of the same rule.
+**Use when** a reader needs to understand a right, duty, deadline or legal process.
 
-Preserve the legal meaning. Keep a defined term or other term of art when it carries necessary legal precision, and explain it in ordinary language where that helps the reader. Do not make a legal conclusion or rewrite that changes rights, liability, jurisdictional effect, or the user's approved legal position without the necessary authority and review.
+## Decisions
 
-Make the operational structure visible: who does what, when, under which conditions, using what channel, and what follows. Put exceptions and deadlines near the rule they qualify. Break a complex procedure into its actual stages when that helps a reader act. Use headings that describe the reader's question or task, and keep cross-references, defined terms, and citations accurate.
+| Situation | Action | Check |
+|---|---|---|
+| R1 Multiple audiences | Separate each party’s obligations. Link an explanation to the controlling text and identify which version applies. | Can each party find their own duty? |
+| R3 Defined terms | Retain a term of art when substitution changes its effect. Explain it near first use. | Would the same cases qualify? |
+| R4 Modal verbs | Distinguish permission, obligation and advice using the applicable jurisdiction and drafting convention. | Does the edit preserve legal force? |
+| R5 Deadlines | Group actor, action, channel, trigger, deadline, exceptions and consequences. Order dependent steps. | Can a reader determine when and how to act? |
 
-Choose modal language and formatting that fit the jurisdiction, document type, and established drafting convention. Do not impose a blanket ban on legal terms or assume a word choice has one legal effect everywhere. When an oral explanation accompanies a legal process, align it with the authoritative record and say where the reader can obtain the controlling text.
+## Limits
+
+Preserve approved positions, liability and jurisdiction. Flag unresolved legal meaning for authorised review. Keep oral explanations aligned with the controlling record.
+
+## Verification
+
+Compare the ordinary case and an exception against the controlling text. Verify citations and cross-references before accepting the edit.
