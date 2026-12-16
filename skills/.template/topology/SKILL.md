@@ -1,16 +1,17 @@
 ---
-name: example-skill
+name: "{{SKILL_NAME}}"
 description: >-
-  [State what the skill does and when to use it.]
+  {{SKILL_DESCRIPTION}}
+license: LICENSE
 metadata:
   version: "0.1.0"
 ---
 
-# [Skill title]
+# {{SKILL_TITLE}}
 
 [State the outcome or property this skill establishes or preserves.]
 
-<!-- Replace example-skill with the directory name. Remove these comments,
+<!-- Match the name to the directory. Remove these comments,
 unused sections and prompts. Keep purpose, scope, specification and conformance. -->
 
 ## Scope

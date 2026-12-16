@@ -48,18 +48,10 @@ A skill packages knowledge an agent can apply to a task. It can constrain a
 decision, supply a procedure, coordinate a workflow, or combine these roles.
 For example, `plain-language` constrains the prose that `iterative-docs` produces.
 
-Read the [authoring specification](SPECIFICATION.md). Copy the
-[template](_Template/SKILL.md) into a new directory under `skills/`.
-Use the same name for the directory and the frontmatter.
-
-```sh
-mkdir skills/example-skill && cp _Template/SKILL.md skills/example-skill/
-```
-
-Replace the prompts, remove unused sections and author comments, and run the
-[author review](SPECIFICATION.md#author-review). The repository's
-[notice](LICENSE) applies to original catalog material. Preserve any separate
-rights notices when importing material.
+Read the [authoring specification](SPECIFICATION.md), then follow the
+[scaffold guide](skills/.template/README.md) to create a skill from
+`skills/.template/topology/`. The hidden `.template/` directory is authoring
+material. Exclude it from recursive skill discovery.
 
 ## The `vendor/` tree
 

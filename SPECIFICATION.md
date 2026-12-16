@@ -93,7 +93,8 @@ decisions, observations and deviations without requiring a running narrative.
 
 ## Packaging
 
-Use the [starter file](_Template/SKILL.md) in `skills/<name>/`. Follow the
+Copy the [skill scaffold](skills/.template/README.md) into `skills/<name>/`.
+Keep only the supporting directories the skill uses. Follow the
 [Agent Skills format](https://agentskills.io/specification) for packaging.
 This catalog additionally requires a quoted `metadata.version` string.
 
