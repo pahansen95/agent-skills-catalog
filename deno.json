@@ -1,0 +1,13 @@
+{
+  "tasks": {
+    "validate-graph": "deno run --ignore-env --allow-read=skills tools/validate-graph.ts",
+    "test-graph": "deno test --ignore-env --allow-read --allow-write tools/validate-graph.test.ts"
+  },
+  "imports": {
+    "github-slugger": "npm:github-slugger@2.0.0",
+    "mdast-util-from-markdown": "npm:mdast-util-from-markdown@2.0.2",
+    "mdast-util-to-string": "npm:mdast-util-to-string@4.0.0",
+    "typescript": "npm:typescript@5.9.3",
+    "yaml": "npm:yaml@2.8.3"
+  }
+}

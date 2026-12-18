@@ -1,9 +1,67 @@
-.cache/
-.venv/
-.python-version
-__pycache__/
+# Inclusion-style: ignore everything and explicitly admit project files.
+### Ignore Everything except Git Ignore Rules
+*
+!.gitignore
+###
 
-# hooks/ is mounted as a worktree of meta/hooks (see CONTRIBUTING.md).
-# Ignoring it on trunk prevents accidental `git add` of the nested
-# worktree as an embedded repo.
-/hooks/
+### Root Files
+!/README.md
+!/SPECIFICATION.md
+!/LICENSE
+!/.gitmodules
+!/deno.json
+!/deno.lock
+###
+
+### Root Dirs
+!/skills/
+!/skills/**/
+!/vendor/
+!/tools/
+###
+
+### Catalog Tools
+!/tools/*.ts
+###
+
+### Skill Packages
+!/skills/*/SKILL.md
+!/skills/*/LICENSE
+!/skills/*/THIRD_PARTY_NOTICES.md
+!/skills/*/deno.json
+!/skills/*/deno.lock
+!/skills/*/agents/openai.yaml
+###
+
+### Supporting Artifacts
+!/skills/*/references/**/*.md
+!/skills/*/procedures/**/*.md
+!/skills/*/assets/**/*.md
+!/skills/*/assets/**/*.json
+###
+
+### Scripts & Tests
+!/skills/*/scripts/**/*.ts
+!/skills/*/tests/**/*.ts
+!/skills/*/tests/**/*.md
+!/skills/*/tests/fixtures/**/*.yml
+###
+
+### Skill Scaffold
+!/skills/.template/README.md
+!/skills/.template/topology/LICENSE
+!/skills/.template/topology/**/*.md
+###
+
+### Vendor
+!/vendor/github.com/
+!/vendor/github.com/agentskills/
+!/vendor/github.com/agentskills/agentskills
+###
+
+### Local Artifacts
+/skills/**/.cache/
+/skills/**/.venv/
+/skills/**/__pycache__/
+/skills/**/node_modules/
+###

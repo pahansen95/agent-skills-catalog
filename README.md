@@ -24,11 +24,11 @@ skills/
 
 | Skill | Purpose |
 |---|---|
-| [`dev-views`](skills/dev-views/SKILL.md) | Manage project mounts in Views, vendor third-party projects and create Dev Forge repositories. |
+| [`dev-views`](skills/dev-views/SKILL.md) | Create, rename and retire Views workspaces, manage mounts, vendor sources, bootstrap Dev Forge projects and diagnose drift. |
 | [`epistemic`](skills/epistemic/SKILL.md) | Trace factual claims to examined sources or identify unsupported assertions and evidence gaps. |
 | [`iterative-docs`](skills/iterative-docs/SKILL.md) | Draft and review one unit at a time, then check the assembled document for consistency. |
 | [`plain-language`](skills/plain-language/SKILL.md) | Write, revise and evaluate communication using open plain-language guidance and reader tasks. |
-| [`playwright-service`](skills/playwright-service/SKILL.md) | Use the shared Playwright browser automation service. |
+| [`playwright-service`](skills/playwright-service/SKILL.md) | Automate browser tasks and test user journeys, visual design, responsiveness and accessibility through the shared Playwright service. |
 | [`rca-conduct`](skills/rca-conduct/SKILL.md) | Investigate a reproducible defect on request, verify causal links and report the limits of controlled validation. |
 
 This repository is a registry, not an installer. Make a skill directory
@@ -48,6 +48,19 @@ Read the [authoring specification](SPECIFICATION.md), then follow the
 [scaffold guide](skills/.template/README.md) to create a skill from
 `skills/.template/topology/`. The hidden `.template/` directory is authoring
 material. Exclude it from recursive skill discovery.
+
+## Check artifact discovery
+
+With Deno 2, check all packages, one package or the machine-readable graph:
+
+```sh
+deno task validate-graph
+deno task validate-graph dev-views
+deno task validate-graph --json
+```
+
+The [graph rules](SPECIFICATION.md#artifact-graph) distinguish runtime routes
+from test coverage. Run `deno task test-graph` to test the validator.
 
 ## The `vendor/` tree
 

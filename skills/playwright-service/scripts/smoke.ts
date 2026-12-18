@@ -1,27 +1,51 @@
-/**
- * Smoke test for the shared playwright-dev-server service: connect via the
- * unix socket, evaluate in a real page, close. Exit 0 iff healthy.
- *
- * Usage: deno run --allow-all smoke.ts
- */
-import { chromium } from "npm:playwright-core@1.62.1";
+import { withBrowser } from "./session.ts";
 
-const endpoint =
-  "ws+unix:///Volumes/Dev/Machines/localhost/Services/playwright-dev-server/run/playwright-dev-server.sock:/";
+const [engine = "chromium", transport = "unix"] = Deno.args;
+if (
+  Deno.args.length > 2 ||
+  (engine !== "chromium" && engine !== "firefox" && engine !== "webkit") ||
+  (transport !== "unix" && transport !== "tcp")
+) {
+  console.error("Usage: smoke.ts [chromium|firefox|webkit] [unix|tcp]");
+  Deno.exit(2);
+}
 
-try {
-  const browser = await chromium.connect(endpoint, { timeout: 30_000 });
-  try {
-    const page = await browser.newPage();
-    const result = await page.evaluate("6 * 7");
-    if (result !== 42) throw new Error(`evaluate returned ${result}`);
-    console.log(`ok: service healthy via unix socket (chromium ${browser.version()})`);
-  } finally {
-    await browser.close();
-  }
-  Deno.exit(0);
-} catch (err) {
-  console.error(`FAIL: ${err instanceof Error ? err.message.split("\n")[0] : err}`);
-  console.error("triage: see SKILL.md — Verify / triage");
+// A stalled remote newPage or close has no per-call timeout. Exiting this
+// standalone probe disconnects its transport without touching other clients.
+let stage = "connect";
+const deadline = setTimeout(() => {
+  console.error(
+    `FAIL ${engine}/${transport} at ${stage}: 45s probe deadline exceeded`,
+  );
   Deno.exit(1);
+}, 45_000);
+try {
+  const version = await withBrowser(engine, async (browser) => {
+    stage = "context";
+    const context = await browser.newContext();
+    try {
+      stage = "page";
+      const page = await context.newPage();
+      stage = "evaluate";
+      if (await page.evaluate(() => 6 * 7) !== 42) {
+        throw new Error("unexpected evaluation result");
+      }
+      stage = "close context";
+      return browser.version();
+    } finally {
+      await context.close();
+      if (stage === "close context") stage = "disconnect";
+    }
+  }, transport);
+  console.log(
+    `ok ${engine}/${transport} ${version}: connected, evaluated and closed`,
+  );
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(
+    `FAIL ${engine}/${transport} at ${stage}: ${message.split("\n")[0]}`,
+  );
+  Deno.exitCode = 1;
+} finally {
+  clearTimeout(deadline);
 }

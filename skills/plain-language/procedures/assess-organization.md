@@ -35,7 +35,8 @@ paths if the agreed inputs or outputs live elsewhere.
 
 ### 1. Identify evidence
 
-Set the installed path and find candidate records.
+Set the installed path and run the [evidence scan](../scripts/audit-evidence.ts)
+to find candidate records.
 
 ```sh
 skill_root=/absolute/path/to/installed/plain-language
@@ -48,7 +49,8 @@ cannot demonstrate adoption.
 
 ### 2. Decide whether to scan prose
 
-For an English corpus within scope, replace `docs` with the selected directory.
+For an English corpus within scope, run the [corpus scan](../scripts/audit-corpus.ts).
+Replace `docs` with the selected directory.
 
 ```sh
 run_plain_language "$skill_root/scripts/audit-corpus.ts" docs --json findings.json
@@ -72,7 +74,8 @@ run_plain_language "$skill_root/scripts/score-maturity.ts" answers.json --json m
 
 ### 4. Produce the report
 
-Check the inputs before generating a snapshot. Retain the history at a
+Check the inputs before using the [report generator](../scripts/generate-report.ts)
+to create a snapshot. Retain the history at a
 stable location. Each successful run adds a snapshot.
 
 ```sh

@@ -72,6 +72,12 @@ files from `SKILL.md` and state when each is needed.
    uv run --project vendor/github.com/agentskills/agentskills/skills-ref --frozen skills-ref validate "skills/$skill_name"
    ```
 
+   Check [artifact discovery](../../SPECIFICATION.md#artifact-graph) separately:
+
+   ```sh
+   deno task validate-graph "$skill_name"
+   ```
+
 3. Run the [author review](../../SPECIFICATION.md#author-review) on an
    isolated copy. Exercise the selected cases and any packaged tests.
 4. Add the finished skill to the [catalog](../../README.md). Register only

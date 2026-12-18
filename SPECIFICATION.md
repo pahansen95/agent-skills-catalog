@@ -91,11 +91,32 @@ show whether a prediction preceded an observation. When order matters,
 specify what to record at each step and where to retain it. Record relevant
 decisions, observations and deviations without requiring a running narrative.
 
+## Build or revise a skill
+
+Start with the [template guide](skills/.template/README.md). Use the template
+as the starting material, not just a checklist for the finished package.
+
+- **New skill:** Copy only the contents of [topology/](skills/.template/topology/)
+  into a new `skills/<name>/` directory. Specialize `SKILL.md` and `LICENSE`.
+- **Rebuild:** Start from the same clean copy in a separate working directory
+  named `<name>`. Preserve the existing package until the replacement passes
+  [author review](#author-review). Carry forward applicable requirements,
+  verified behavior, tests and rights notices.
+- **Focused revision:** Compare the affected files with the current template
+  and adapt them in place. Recheck the decisions, links and tests that depend
+  on the change. Do not overwrite unrelated material with scaffold defaults.
+
+For each new or rebuilt reference or procedure, copy the
+[reference starter](skills/.template/topology/references/_reference.md) or
+[procedure starter](skills/.template/topology/procedures/_procedure.md).
+Follow the directory guides for assets, scripts and tests. Replace prompts
+with operational guidance. Keep the four [common concerns](#common-structure),
+but remove unused sections, starter files, author comments, directory guides
+and empty directories from the finished copy. Leave the template intact.
+
 ## Packaging
 
-Copy the [skill scaffold](skills/.template/README.md) into `skills/<name>/`.
-Keep only the supporting directories the skill uses. Follow the
-[Agent Skills format](https://agentskills.io/specification) for packaging.
+Follow the [Agent Skills format](https://agentskills.io/specification) for packaging.
 This catalog additionally requires a quoted `metadata.version` string.
 
 - `SKILL.md` MUST have YAML frontmatter. Match `name` to the directory using
@@ -130,6 +151,53 @@ after an interruption. Link to the relevant reference at the decision point.
 Adapt or omit sections that serve no purpose. Keep examples only when they
 resolve ambiguity. Check that a reader can find a specific answer or resume
 at a named step without reading unrelated sections.
+
+## Artifact graph
+
+Run `deno task validate-graph` from the catalog root, optionally with one
+skill name and/or `--json`. The validator inspects files on disk, not just
+committed paths. It skips the authoring scaffold, Git internals, dependency
+directories and local caches (`.git`, `node_modules`, `.venv`, `.cache`,
+`__pycache__`). Keep generated output outside the package.
+
+Every file MUST belong to one of these groups:
+
+| Group | Files | Required route |
+|---|---|---|
+| Runtime | `SKILL.md`, `procedures/`, `references/`, `scripts/`, `assets/` | Reachable from `SKILL.md` without passing through tests or metadata. Link every procedure and reference directly from `SKILL.md` as well. |
+| Development | `tests/`, including fixtures | Reachable within `tests/` from `tests/README.md` or `tests/behaviour.md`. Link test programs and fixture files explicitly. |
+| Package metadata | `LICENSE`, `THIRD_PARTY_NOTICES.md`, `deno.json`, `deno.lock`, `agents/openai.yaml` | No incoming edge required. References to these files must still resolve. |
+
+Tests may import runtime code. That does not make it reachable at runtime.
+A runtime link to a test is not an alternative development root.
+
+### What counts as a route
+
+- Use relative Markdown links or images, inline or reference-style, in `.md`
+  files. Paths resolve from the containing file and must name files, not
+  directories. Fragments must match GitHub-style heading IDs (including
+  duplicate suffixes) or explicit HTML anchors. Use a local fragment for
+  another section of the same file. External URLs do not connect files.
+- Link scripts where the caller decides to use them. A command, code span,
+  fenced example, bare filename or unused link definition creates no edge.
+  In `.ts` files, static relative imports and re-exports, including type-only
+  imports, connect files. Use exact filenames with extensions. Dynamic lookup
+  and package imports do not provide local routes.
+- In `SKILL.md` frontmatter a `license` value of `LICENSE`, a relative path
+  beginning with `./` or `../`, or a filename ending in `.md` or `.txt`
+  denotes a file. A license identifier such as `MIT` is not a path.
+- Local edges MUST remain inside this package. Do not use absolute paths,
+  symlinks or another skill's files. Non-Markdown, non-TypeScript resources
+  are leaves. Link each one from its consumer.
+
+A cycle is informative, not a failure. An unreachable cycle still fails for
+each orphan. Validation checks structural discovery, not whether the agent
+chooses the right resource. Evaluate that separately with behavioral cases.
+
+Exit 0 means no graph violations; 1 reports violations; 2 indicates invalid
+usage or an operational error. JSON includes the inventory, roots, edges,
+cyclic groups and diagnostics for each skill. Fix the reported source or
+supply the missing route, then rerun before accepting a package.
 
 ## Author review
 
