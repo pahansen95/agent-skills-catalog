@@ -14,32 +14,24 @@ equivalently, a behavioral spec.
 
 ```
 skills/
-├── coro-develop/
 ├── epistemic/
 ├── iterative-docs/
 ├── plain-language/
 ├── playwright-service/
-├── rca-conduct/
-└── salience/
+└── rca-conduct/
 ```
 
 | Skill | Purpose |
 |---|---|
-| [`coro-develop`](skills/coro-develop/SKILL.md) | Orchestrate a stateful, resumable worker session. |
 | [`epistemic`](skills/epistemic/SKILL.md) | Trace factual claims to examined sources or identify unsupported assertions and evidence gaps. |
 | [`iterative-docs`](skills/iterative-docs/SKILL.md) | Draft and review one unit at a time, then check the assembled document for consistency. |
 | [`plain-language`](skills/plain-language/SKILL.md) | Write, revise and evaluate communication using open plain-language guidance and reader tasks. |
 | [`playwright-service`](skills/playwright-service/SKILL.md) | Use the shared Playwright browser automation service. |
 | [`rca-conduct`](skills/rca-conduct/SKILL.md) | Investigate a reproducible defect on request, verify causal links and report the limits of controlled validation. |
-| [`salience`](skills/salience/SKILL.md) | Shape natural-language communication to the reader's capacity. |
 
 This repository is a registry, not an installer. Make a skill directory
 available through the skill mechanism used by your agent host; no automatic
 discovery of `.agent/skill` directories is provided here.
-
-`coro-develop` requires Deno 2.9.6 or newer and the `claude` CLI at runtime;
-its launcher uses the skill-local Deno configuration and preserves the caller's
-working directory.
 
 `rca-conduct` works independently. It can use `epistemic` for source checks,
 `iterative-docs` for the trace and `plain-language` for reporting.
