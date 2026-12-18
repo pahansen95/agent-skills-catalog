@@ -14,6 +14,7 @@ equivalently, a behavioral spec.
 
 ```
 skills/
+├── dev-views/
 ├── epistemic/
 ├── iterative-docs/
 ├── plain-language/
@@ -23,6 +24,7 @@ skills/
 
 | Skill | Purpose |
 |---|---|
+| [`dev-views`](skills/dev-views/SKILL.md) | Manage project mounts in Views, vendor third-party projects and create Dev Forge repositories. |
 | [`epistemic`](skills/epistemic/SKILL.md) | Trace factual claims to examined sources or identify unsupported assertions and evidence gaps. |
 | [`iterative-docs`](skills/iterative-docs/SKILL.md) | Draft and review one unit at a time, then check the assembled document for consistency. |
 | [`plain-language`](skills/plain-language/SKILL.md) | Write, revise and evaluate communication using open plain-language guidance and reader tasks. |
